@@ -1,0 +1,18 @@
+Ja, die Maßnahme ist beendet: indexer-243.html ist fertig, eine einzelne Datei ohne React. Ich habe sie nicht im Browser getestet.
+
+Der große Unterschied zu deiner Version ist die Ebenenleiste oben mit 3 → 9 → 27 → 81 → 243 → 729 → 756. Jede Zahl ist eine eigene Ansicht der Zellen:
+
+3 bis 81: Die 243 Zellen werden in 3, 9, 27 oder 81 Gruppen zerlegt, je nach Sortierung.
+243: Das ist das ganze 3⁵-Raster (KANAL) in einem Block.
+729: Der Takt kommt als sechste Dimension dazu, also 3 Schichten × 243 Zellen.
+756: Zu den 729 kommt ein Wurzelkranz mit 27 goldenen Zellen, denn 729 + 27 = 756 = 28 × 27.
+
+Wenn du eine Zelle anklickst, zeigt der Indexer die Zerlegung in die fünf Dimensionen. Neu ist der Wurzelpfad: Er zeigt, in welcher Gruppe die Zelle auf jeder Ebene sitzt (3:x → 9:x → 27:x → 81:x → 243:x). Die Indexformel ist geprüft, bei 729 und 756 kommt der Takt dazu.
+
+Sortiert wird in vier Modi (BIO, TECH, CTRL, WURZEL), je nachdem, welche Dimension zuerst gilt. Der H↔B-Swap färbt die Zellen neu und tauscht Höhe und Breite (72/48). Mit dem D5-Filter (weg, aus, ein) blendest du die übrigen Zellen ab. Oben läuft die 5D-Wolke weiter, die die Auswahl hervorhebt.
+
+Zwei Dinge habe ich nicht aus deinem Original übernommen: die Texte der Chips am Seitenrand (Hot Plug, Wonderius) und das Glitch-Flackern beim Sortieren. Sag Bescheid, wenn du sie zurückhaben willst.
+
+Indexer 243
+Code
+·HTML
