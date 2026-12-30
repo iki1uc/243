@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iki1uc · PQ→PQ RESPO + 3TEL LINK</title>
+<style>
+  :root{--bg:#08080a;--surface:#101015;--border:#2a2a3a;--gold:#f0d080;--text:#e8e6df;--muted:#8a8990}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace}
+  body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  nav{display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap;align-items:center}
+  nav b{color:var(--gold);margin-right:8px;font-size:13px}
+  button{font:inherit;font-size:12px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer}
+  button:hover{color:var(--text)}
+  button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#000;font-weight:700}
+  main{flex:1;position:relative;min-height:0}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);display:none}
+  iframe.on{display:block}
+  .hint{position:absolute;inset:auto 12px 12px auto;font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav role="tablist" aria-label="Dashboards">
+  <b>iki1uc</b>
+  <button role="tab" id="t1" aria-selected="true" data-f="f1">PQ→PQ RESPO · PC ULTRA</button>
+  <button role="tab" id="t2" aria-selected="false" data-f="f2">3TEL · LINK</button>
+</nav>
+<main>
+  <iframe id="f1" class="on" src="pq-respo.html" title="PQ→PQ RESPO · PC ULTRA"></iframe>
+  <iframe id="f2" src="3tel-link.html" title="3TEL · LINK"></iframe>
+</main>
+<script>
+  var tabs=document.querySelectorAll('[role=tab]');
+  function show(id){
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.f===id)});
+    document.querySelectorAll('iframe').forEach(function(f){f.classList.toggle('on',f.id===id)});
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.f)})});
+  if(location.hash==='#f2')show('f2');
+</script>
+</body>
+</html>
